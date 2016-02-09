@@ -1,30 +1,30 @@
-#Launch Sublime Text 2 from the Mac OS X Terminal
+##Launch Sublime Text 2 from the Mac OS X Terminal
 Follow the instructions at https://gist.github.com/artero/1236170
 You can find more (official) details about subl here: http://www.sublimetext.com/docs/2/osx_command_line.html
 
-#Get your Current Git Status
+##Get your Current Git Status
 To see you current status, including which branch is checked out, and whether it's up to date with origin, and if you have any uncommitted changes, run:
 git status
 
-#Aliases for Common Commands
+##Aliases for Common Commands
 You can configure aliases in Terminal that function as shorthand for common commands.
 	1.	Open your configuration file: sublime ~/.bash_profile
 	2.	Add these lines to the bottom of the file. You can add/subtract/modify to customize your aliases. 
 	3.	Save and close the file, then re-launch Terminal.
 
-#Clear Out Local Branches
+##Clear Out Local Branches
 To clear all local branches except master and the one currently checked out, run:
 git branch | grep -v "master" | sed 's/^[ *]*//' | sed 's/^/git branch -d /' | bash
 
-#Reset your Local Copy to Origin
+##Reset your Local Copy to Origin
 git reset --hard origin/[branch name]
 If you want to clear out untracked files/folders as well, run:
 git clean -fd
 
-#Run a File Size Diff Report
+##Run a File Size Diff Report
 git diff --stat origin/[the branch you want to compare to, often master]..origin/[your branch name]
 
-#Squash Commits
+##Squash Commits
 You'll want to do this before creating a pull request.
 	1.	If this is the first time you're doing this on this computer, you'll need to set Sublime as your text editor:
 	a.	Make sure Sublime is installed: https://www.sublimetext.com/
@@ -43,13 +43,13 @@ You'll want to do this before creating a pull request.
 	d.	Terminal should now tell you that the rebase was successful.
 	3.	Force push the changes: git push -f. The branch's commit history should now show only one commit.
 
-#Rebase Branch
+##Rebase Branch
 	1.	Check out and pull down from the destination branch (the one you want to rebase to).
 	2.	git rebase -i [destination branch]
 	3.	Then, remove all but the commit(s) you want to keep.
 	4.	Save and close the file.
 
-#Revert Commit to Master (When Done Accidentally)
+##Revert Commit to Master (When Done Accidentally)
 	1.	git log
 	2.	Copy the SHA of your accidental commit.
 	3.	q to quit out of the log
